@@ -1,0 +1,31 @@
+name: Gerar EXE Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar PyInstaller
+        run: pip install pyinstaller
+
+      - name: Compilar para EXE
+        # Troque "main.py" pelo nome exato do seu arquivo, se for diferente
+        run: pyinstaller --onefile --noconsole main.py
+
+      - name: Enviar arquivo pronto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Executavel-Windows
+          path: dist/*.exe
